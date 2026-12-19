@@ -4,9 +4,13 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+// program obliczajacy rownanie Ax = b
+// gdzie:	A - macierz
+// 		x - macierz szukanych zmiennych
+// 		b - macierz
 
 int main(int argc, char ** argv) {
-	int res;
+	int result;
 	Matrix * A = readFromFile(argv[1]);
 	Matrix * b = readFromFile(argv[2]);
 	Matrix * x;
@@ -16,17 +20,20 @@ int main(int argc, char ** argv) {
 	printToScreen(A);
 	printToScreen(b);
 
-	res = eliminate(A,b);
-	x = createMatrix(b->r, 1);
-	if (x != NULL) {
-		res = backsubst(x,A,b);
+	result = eliminate(A,b);
+	x = createMatrix(b->row_num, 1);
 
-		printToScreen(x);
-	  freeMatrix(x);
-	} else {
-					fprintf(stderr,"Błąd! Nie mogłem utworzyć wektora wynikowego x.\n");
+	if (x == NULL) {
+		fprintf(stderr,"Błąd! Nie mogłem utworzyć wektora wynikowego x.\n");
+		freeMatrix(A);
+		freeMatrix(B);
+		return -3;
 	}
 
+	result = backsubst(x,A,b);
+
+	printToScreen(x);
+	freeMatrix(x);
 	freeMatrix(A);
 	freeMatrix(b);
 

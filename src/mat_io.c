@@ -7,52 +7,55 @@
  * Zwraca == NULL - podczas wczytywania wystapil blad
  */
 Matrix * readFromFile(char * fname) {
-				int r,c;
-				int ir, ic;
-				FILE * fin =  fopen(fname,"r");
-				Matrix * mat = NULL;
+	int row_num, column_num;
+	int row_counter, column_counter;
+	FILE * fin =  fopen(fname,"r");
+	Matrix * mat = NULL;
 
-				if (fin != NULL) {
-					fscanf(fin,"%d %d",&r,&c);
-					mat = createMatrix(r,c);
-					if (mat != NULL) {
-						for (ir = 0; ir < r; ir++) 
-							for (ic = 0; ic < c; ic++)
-								fscanf(fin, "%lf",&(mat->data[ir][ic]));
-					} else {
-								fprintf(stderr,"Wystąpił problem podczas tworzenia macierzy o rozmiarach %d x %d dla danych z pliku: %s\n", r, c, fname);
-					}
+	if (fin == NULL) {
+		fprintf(stderr,"Nie mogę otworzyć pliku o nazwie: %s\n", fname);
+		return NULL;
+	}
 
-					fclose(fin);
-				} else {
-								fprintf(stderr,"Nie mogę otworzyć pliku o nazwie: %s\n", fname);
-				}
+	fscanf(fin, "%d %d", &row_num, &column_num);
+	mat = createMatrix(row_num, column_num);
 
-				return mat;
+	if (mat == NULL) {
+		fprintf(stderr,"Wystąpił problem podczas tworzenia macierzy o rozmiarach %d x %d dla danych z pliku: %s\n", row_num, column_num, fname);
+		fclose(fin);
+		return NULL;
+	}
+
+	for (row_counter = 0; row_counter < row_num; row_counter++) 
+		for (column_counter = 0; column_counter < column_num; column_counter++)
+			fscanf(fin, "%lf", &(mat->data[row_counter][column_counter]));
+
+	fclose(fin);
+	return mat;
 }
 
 void printToScreen(Matrix *mat) {
-	int i,j;
+	int row_counter, column_counter;
 	printf("[ \n");
-	for (i = 0; i<mat->r; i++) {
+	for (row_counter= 0; row_counter < mat->row_num; row_counter++) {
 		printf("  ");
-		for (j = 0; j < mat->c; j++) {
-			printf("%f ", mat->data[i][j]);
+		for (column_counter = 0; column_counter< mat->column_num; column_counter++) {
+			printf("%f ", mat->data[row_counter][column_counter]);
 		}
 		printf("; \n");
 	}
 	printf("]\n");
 }
 
-Matrix * createMatrix(int r, int c) {
-		int i;
+Matrix * createMatrix(int row_num, int column_num) {
+		int row_counter;
 		Matrix * mat = (Matrix*) malloc(sizeof(Matrix));
 		if (mat != NULL) {
-			mat->r = r;
-			mat->c = c;
-			mat->data = (double**) malloc(sizeof(double*) * r);
-			for (i=0; i < r; i++) {
-					mat->data[i] = (double*) malloc(sizeof(double) * c);
+			mat->row_num = row_num;
+			mat->column_num = column_num;
+			mat->data = (double**) malloc(sizeof(double*) * row_num);
+			for (row_counter=0; row_counter< row_num; row_counter++) {
+					mat->data[row_counter] = (double*) malloc(sizeof(double) * column_num);
 			}
 		}
 
@@ -60,9 +63,9 @@ Matrix * createMatrix(int r, int c) {
 }
 
 void freeMatrix(Matrix * mat) {
-  int i;
-	for (i=0;i < mat->r; i++)
-		free(mat->data[i]);
+  int row_counter;
+	for (row_counter=0;row_counter< mat->row_num; row_counter++)
+		free(mat->data[row_counter]);
 	free(mat->data);
 	free(mat);
 }

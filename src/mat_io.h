@@ -2,7 +2,7 @@
 #define _MAT_IO_H
 
 typedef struct _Matrix {
-				int r,c;
+				int row_num, column_num;
 				double **data;
 } Matrix;
 
@@ -13,7 +13,7 @@ typedef struct _Matrix {
 Matrix * readFromFile(char * fname);
 void printToScreen(Matrix *mat);
 
-Matrix * createMatrix(int r, int c);
+Matrix * createMatrix(int row_num, int column_num);
 void freeMatrix(Matrix *mat);
 
 #endif

@@ -7,11 +7,11 @@
  */
 
 int eliminate(Matrix *mat, Matrix *b){
-    int n = mat->r;
+    int n = mat->row_num;
     int i, j, k, max;
     double wmax, t, wsp;
 
-    if (mat->r != mat->c || b->r != n) {
+    if (mat->row_num != mat->column_num || b->row_num != n) {
         return 1;
     }
 
@@ -35,7 +35,7 @@ int eliminate(Matrix *mat, Matrix *b){
                 mat->data[k][j] = mat->data[max][j];
                 mat->data[max][j] = t;
             }
-            for (j = 0; j < b->c; j++) {
+            for (j = 0; j < b->column_num; j++) {
                 t = b->data[k][j];
                 b->data[k][j] = b->data[max][j];
                 b->data[max][j] = t;
@@ -48,7 +48,7 @@ int eliminate(Matrix *mat, Matrix *b){
             for (j = k; j < n; j++) {
                 mat->data[i][j] -= wsp * mat->data[k][j];
             }
-            for (j = 0; j < b->c; j++) {
+            for (j = 0; j < b->column_num; j++) {
                 b->data[i][j] -= wsp * b->data[k][j];
             }
         }
