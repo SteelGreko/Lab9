@@ -64,6 +64,7 @@ Matrix * createMatrix(int row_num, int column_num) {
 
 void freeMatrix(Matrix * mat) {
   int row_counter;
+	if (mat == NULL) return;
 	for (row_counter=0;row_counter< mat->row_num; row_counter++)
 		free(mat->data[row_counter]);
 	free(mat->data);
