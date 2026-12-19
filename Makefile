@@ -1,5 +1,15 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -pedantic
+TARGET = bin/gauss
+
+.PHONY: all test clean
+
 all:
-	gcc -Wall --pedantic src/*.c -o bin/gauss
+	mkdir -p bin
+	$(CC) $(CFLAGS) src/*c -o $(TARGET) -lm
 
 test: all
-	bin/gauss dane/A dane/b
+	$(TARGET) dane/A dane/b
+
+clean:
+	rm -rf bin
