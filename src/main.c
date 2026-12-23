@@ -15,6 +15,7 @@ int main(int argc, char ** argv) {
 	Matrix * A = NULL;
 	Matrix * b = NULL;
 	Matrix * x = NULL;
+	Matrix * y = NULL;
 
 	if (argc != 3){
 		fprintf(stderr, "Uzycie: %s <plik_A> <plik_b>\n", argv[0]);
@@ -40,13 +41,14 @@ int main(int argc, char ** argv) {
 	}
 
 	x = createMatrix(b->row_num, 1);
-	if (x == NULL) {
+	y = createMatrix(b->row_num, 1);
+	if (x == NULL || y == NULL) {
 		fprintf(stderr,"Błąd! Nie mogłem utworzyć wektora wynikowego x.\n");
 		status = -4;
 		goto cleanup;
 	}
 
-	result = backsubst(x,A,b);
+	result = backsubst(y,A,b);
 	if (result == 1) {
 		fprintf(stderr, "Blad! Dzielenie przez zero w podstawieniu wsteczym.\n");
 		status = -5;
@@ -57,9 +59,11 @@ int main(int argc, char ** argv) {
 		status = -5;
 		goto cleanup;
 	}
+	restore(y, x);
 	printToScreen(x);
 
 cleanup:
+	freeMatrix(y);
 	freeMatrix(x);
 	freeMatrix(b);
 	freeMatrix(A);
