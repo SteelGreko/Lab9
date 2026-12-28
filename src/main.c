@@ -12,6 +12,7 @@
 int main(int argc, char ** argv) {
 	int result;
 	int status = 0;
+    int *col_perm = NULL;
 	Matrix * A = NULL;
 	Matrix * b = NULL;
 	Matrix * x = NULL;
@@ -32,7 +33,14 @@ int main(int argc, char ** argv) {
 	printToScreen(A);
 	printToScreen(b);
 
-	result = eliminate(A,b);
+    col_perm = malloc((int)A->column_num * sizeof(int));
+    if (col_perm == NULL) {
+        fprintf(stderr, "Blad! Nie udalo sie zaalokowac tablicy permutacji.\n");
+        status = -6;
+        goto cleanup;
+    }
+
+	result = eliminate(A,b, col_perm);
 	if (result != 0) {
 		fprintf(stderr, "Blad! Macierz osobliwa - dzielenie przez zero lub zly rozmiar macierzy.\n");
 		status = -3;
@@ -41,19 +49,19 @@ int main(int argc, char ** argv) {
 
 	x = createMatrix(b->row_num, 1);
 	if (x == NULL) {
-		fprintf(stderr,"Błąd! Nie mogłem utworzyć wektora wynikowego x.\n");
+		fprintf(stderr,"Bład! Nie mogłem utworzyc wektora wynikowego x.\n");
 		status = -4;
 		goto cleanup;
 	}
 
-	result = backsubst(x,A,b);
+	result = backsubst(x, A, b, col_perm);
 	if (result == 1) {
 		fprintf(stderr, "Blad! Dzielenie przez zero w podstawieniu wsteczym.\n");
 		status = -5;
 		goto cleanup;
 	}
 	if (result == 2) {
-		fprintf(stderr, "Blad! Dzielenie przez zero w podstawieniu wsteczym.\n");
+		fprintf(stderr, "Blad! Nieprawidlowe rozmiary macierzy\n");
 		status = -5;
 		goto cleanup;
 	}

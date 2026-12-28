@@ -1,4 +1,5 @@
 #include "backsubst.h"
+#include <stdlib.h>
 /**
  * Zwraca 0 - wsteczne podstawienie zakonczone sukcesem
  * Zwraca 1 - błąd dzielenia przez 0 (element na diagonali = 0)
@@ -18,7 +19,7 @@ static void oblicz_x( int row_counter, Matrix *x, Matrix *mat, Matrix *b) {
 	x->data[row_counter][0] = (b->data[row_counter][0] - wartosc_niewiadomych( row_counter, x, mat )) / mat->data[row_counter][row_counter];
 }
 
-int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
+int  backsubst(Matrix *x, Matrix *mat, Matrix *b, const int *col_perm) {
 	int row_counter = mat->row_num - 1;
 
 	if( x->row_num != mat->row_num || mat->row_num != b->row_num ) {
@@ -38,5 +39,16 @@ int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
 		oblicz_x(row_counter, x, mat, b);
 		row_counter--;
 	}
+
+    if (col_perm != NULL) {
+        int i;
+        double temp[mat->row_num];
+        for (i = 0; i < mat->row_num; i++) {
+            temp[col_perm[i]] = x->data[i][0];
+        }
+        for (i = 0; i < mat->row_num; i++) {
+            x->data[i][0] = temp[i];
+        }
+    }
 	return 0;
 }
