@@ -14,12 +14,12 @@ int eliminate(Matrix *mat, Matrix *b, int *col_perm){
     double *tmp2;
     int tmp_perm;
 
-    for (i = 0; i < n; i++) {
-        col_perm[i] = i;
-    }
-
     if (mat->row_num != mat->column_num || b->row_num != mat->row_num) {
         return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        col_perm[i] = i;
     }
 
     for (i = 0; i < n - 1; i++) {

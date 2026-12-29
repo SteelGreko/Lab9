@@ -33,7 +33,7 @@ int main(int argc, char ** argv) {
 	printToScreen(A);
 	printToScreen(b);
 
-    col_perm = malloc((int)A->column_num * sizeof(int));
+    col_perm = malloc((int)A->row_num * sizeof(int));
     if (col_perm == NULL) {
         fprintf(stderr, "Blad! Nie udalo sie zaalokowac tablicy permutacji.\n");
         status = -6;
@@ -71,5 +71,6 @@ cleanup:
 	freeMatrix(x);
 	freeMatrix(b);
 	freeMatrix(A);
+    free(col_perm);
 	return status;
 }
