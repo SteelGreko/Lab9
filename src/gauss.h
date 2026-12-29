@@ -7,8 +7,6 @@
  * Zwraca 0 - elimnacja zakonczona sukcesem
  * Zwraca 1 - macierz osobliwa - dzielenie przez 0
  */
-void restore(Matrix *y, Matrix *x);
-
-int eliminate(Matrix *mat, Matrix *b);
+int eliminate(Matrix *mat, Matrix *b, int *col_perm);
 
 #endif
